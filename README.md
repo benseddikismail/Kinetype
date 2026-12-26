@@ -36,7 +36,7 @@ With Python 3.9 or newer:
 pip install kinetype
 ```
 
-For the newest code, or if the package is not on PyPI yet, install from GitHub. This also needs [Rust](https://rustup.rs):
+For the newest code, install from GitHub. This also needs [Rust](https://rustup.rs):
 
 ```bash
 pip install git+https://github.com/benseddikismail/Kinetype

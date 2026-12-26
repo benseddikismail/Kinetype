@@ -9,7 +9,7 @@ You write a Python `Scene`; Kinetype renders video and sound. Your job is direct
 
 ## Before writing
 
-Check that it is installed: `kinetype --version`. If not, tell the user it is needed and ask before installing (`pip install kinetype`; if it is not on PyPI, `pip install git+https://github.com/benseddikismail/Kinetype`, which needs Rust).
+Check that it is installed: `kinetype --version`. If not, tell the user it is needed and ask before installing (`pip install kinetype`).
 
 Settle these from the request, or choose and say what you chose. Do not ask about all of them:
 - Format: `aspect` 9:16 for TikTok, Reels and Shorts; 16:9 otherwise. Length: 6 to 15 s unless told otherwise.

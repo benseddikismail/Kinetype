@@ -4,7 +4,7 @@ Each entry gives the choice, the reason, and what was given up. Numbers are from
 
 ## 1. A Rust engine with a Python API
 
-**Why.** Rendering is pixel work that needs to be fast; authoring needs to be pleasant. Python is what manim users know and what AI assistants write most reliably. Rust gives C++-class speed, safe threading, and one `pip install` with no compiler for users once wheels are published.
+**Why.** Rendering is pixel work that needs to be fast; authoring needs to be pleasant. Python is what manim users know and what AI assistants write most reliably. Rust gives C++-class speed, safe threading, and one `pip install` with no compiler for users.
 
 **Rejected.** *Pure Python*: per-pixel work is far too slow, and NumPy still struggles with thousands of small glyph operations. *C++*: similar speed, but packaging for three operating systems is painful and data races are easy to write. *A Rust API only*: a compile step for each tweak would ruin the creative loop. *A browser engine (as in Remotion)*: heavy to install, slow to capture, and not exactly reproducible.
 

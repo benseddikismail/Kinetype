@@ -34,7 +34,7 @@ jobs:
         run: |
           pip install dist/*.whl numpy pillow pytest pytest-github-actions-annotate-failures
           pytest -q
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "wheel-${{ matrix.os }}", path: dist }
 
   sdist:
@@ -51,7 +51,7 @@ jobs:
           twine check --strict dist/*
           pip install dist/*.tar.gz
           cd /tmp && kinetype --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sdist, path: dist }
 
   publish:
@@ -62,7 +62,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: dist, merge-multiple: true }
       - name: The tag must match the version
         run: test -f "dist/kinetype-${GITHUB_REF_NAME#v}.tar.gz"

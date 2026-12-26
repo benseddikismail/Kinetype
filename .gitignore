@@ -1,0 +1,22 @@
+# Build
+target/
+dist/
+*.so
+*.pyd
+*.pdb
+*.egg-info/
+
+# Environments and caches
+.venv/
+.toolchain/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Rendered videos
+out/
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/

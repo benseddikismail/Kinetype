@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinetype preview</title>
+<style>
+:root{--bg:#101113;--panel:#17191c;--line:#2a2d32;--ink:#eceae4;--dim:#8d9096;--hot:#ffd60a;--bad:#ff6b5e;--text:#5aa9ff;--snd:#5ed3a4;--fx:#c792ff}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(120px,34vh);background:var(--bg);color:var(--ink);font:13px/1.45 ui-sans-serif,system-ui,sans-serif}
+header{display:flex;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}header b{font-size:14px}
+select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px}button{cursor:pointer}button:hover{border-color:var(--dim)}:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+#st{margin-left:auto;color:var(--dim)}#st.busy{color:var(--hot)}
+main{display:flex;justify-content:center;align-items:center;padding:14px;gap:14px;min-width:0}video{max-width:100%;max-height:100%;background:#000;border-radius:4px;min-width:0;flex:0 1 auto}
+#err{display:none;white-space:pre-wrap;overflow:auto;max-height:100%;max-width:48%;font:12px/1.5 ui-monospace,monospace;color:var(--bad);background:var(--panel);border:1px solid var(--bad);border-radius:6px;padding:12px}
+nav{display:flex;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}nav span{color:var(--dim)}nav>*{white-space:nowrap}nav span:last-child{overflow:hidden;text-overflow:ellipsis}
+#tl{position:relative;overflow:auto;border-top:1px solid var(--line);background:var(--panel);cursor:pointer}#in{position:relative;margin:0 16px;padding:22px 0 12px}
+.row{position:relative;height:20px;margin-bottom:3px}.bar{position:absolute;top:0;height:100%;border-radius:3px;padding:0 6px;line-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;background:#24384f;color:#cfe4ff}.bar.o{background:#2c2f34;color:var(--dim)}
+.dot{position:absolute;top:2px;width:3px;height:16px;border-radius:2px;background:var(--snd)}.dot.fx{background:var(--fx)}.tick{position:absolute;top:4px;color:var(--dim);font-size:10px;border-left:1px solid var(--line);padding-left:3px}
+.warn{position:absolute;top:0;width:12px;height:12px;border-radius:50%;background:var(--bad);border:0;padding:0}.warn.hint{background:var(--hot)}
+#ph{position:absolute;top:0;bottom:0;width:1px;background:var(--hot);pointer-events:none}
+#is{padding:0 16px}#is div{padding:3px 0;color:var(--dim)}#is b{color:var(--bad);font-weight:600}#is .hint b{color:var(--hot)}
+</style>
+<header><b id="file">Kinetype</b><select id="sel" aria-label="Scene"></select><span id="st" class="busy" role="status">building…</span></header>
+<main><video id="v" playsinline></video><pre id="err"></pre></main>
+<nav><button id="play">Play</button><button id="b1" title="Previous frame (←)" aria-label="Previous frame">‹</button><button id="f1" title="Next frame (→)" aria-label="Next frame">›</button><b id="t">0.00</b><span id="d"></span><label><input type="checkbox" id="loop" checked> Loop</label><span>Space plays, ← → step one frame, Shift jumps a second</span></nav>
+<div id="tl"><div id="is"></div><div id="in"></div></div>
+<script>
+const $=i=>document.getElementById(i),v=$('v');let S={},cur=null,ver=-1,media=-1;
+const el=(c,p,t)=>{const e=document.createElement('div');e.className=c;if(t!==undefined)e.textContent=t;p.append(e);return e};
+function draw(){const s=(S.scenes||[]).find(x=>x.name===cur);const w=$('in'),is=$('is');w.textContent='';is.textContent='';if(!s)return;const D=s.duration,x=t=>(t/D*100)+'%';
+ const step=D>40?5:D>15?2:D>6?1:.5;for(let t=0;t<=D;t+=step){el('tick',w,+t.toFixed(1)).style.left=x(t)}
+ for(const i of s.issues){const b=el('warn '+i.level,w);b.style.left=x(i.t);b.title=i.text+' — '+i.fix;const r=el(i.level,is);const q=document.createElement('b');q.textContent=i.t.toFixed(1)+'s '+i.text+'. ';r.append(q,i.fix)}
+ // Pack elements that do not overlap in time into shared rows.
+ const rows=[];for(const i of [...s.items].sort((a,b)=>a.a-b.a)){let r=rows.find(r=>r.end<=i.a+.001);if(!r){r={end:0,e:el('row',w)};rows.push(r)}r.end=i.b;const b=el('bar'+(i.text?'':' o'),r.e,i.name);b.style.left=x(i.a);b.style.width=((i.b-i.a)/D*100)+'%';b.title=`${i.name}  ${i.a.toFixed(2)}–${i.b.toFixed(2)}s`}
+ const r=el('row',w);for(const c of s.cues){const b=el('dot',r);b.style.left=x(c.t);b.style.opacity=.35+Math.min(c.gain,1)*.65;b.title=`${c.name} ${c.t.toFixed(2)}s`}
+ const q=el('row',w);for(const c of s.fx){const b=el('dot fx',q);b.style.left=x(c.t);b.title=`${c.name} ${c.t.toFixed(2)}s`}
+ const p=document.createElement('div');p.id='ph';w.append(p);$('d').textContent='/ '+D.toFixed(2)+' s'}
+function show(){const t=v.currentTime||0,on=!v.paused&&!v.ended;if(!cur||S.media===undefined)return;v.src=`/media/${S.media}/${cur}.mp4`;v.onloadedmetadata=()=>{v.currentTime=Math.min(t,v.duration-.02);if(on)v.play()};draw()}
+async function poll(){try{const s=await(await fetch('/state')).json();const st=$('st');st.className=s.busy?'busy':'';st.textContent=s.busy?'building…':s.error?'error':`updated in ${s.took}s`;
+ if(s.version!==ver){ver=s.version;S=s;$('file').textContent=s.file||'Kinetype';$('err').style.display=s.error?'block':'none';$('err').textContent=s.error||'';
+  if(s.scenes){const n=s.scenes.map(x=>x.name);if(!n.includes(cur))cur=n[0];$('sel').replaceChildren(...n.map(x=>new Option(x,x,false,x===cur)));$('sel').style.display=n.length>1?'':'none';if(s.media!==media){media=s.media;show()}}}}catch{$('st').textContent='preview stopped'}setTimeout(poll,300)}
+$('sel').onchange=e=>{cur=e.target.value;v.currentTime=0;show()};
+const toggle=()=>v.paused?v.play():v.pause(),seek=t=>{v.currentTime=Math.max(0,Math.min(t,(v.duration||1)-.01))};
+$('play').onclick=toggle;$('b1').onclick=()=>{v.pause();seek(v.currentTime-1/30)};$('f1').onclick=()=>{v.pause();seek(v.currentTime+1/30)};$('loop').onchange=e=>v.loop=e.target.checked;v.loop=true;v.onplay=v.onpause=()=>$('play').textContent=v.paused?'Play':'Pause';v.onclick=toggle;
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')return;if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();v.pause();seek(v.currentTime+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1:1/30))}});
+let drag=false;const at=e=>{const r=$('in').getBoundingClientRect();seek((e.clientX-r.left)/r.width*v.duration)};$('in').onpointerdown=e=>{drag=true;at(e)};addEventListener('pointermove',e=>drag&&at(e));addEventListener('pointerup',()=>drag=false);
+(function tick(){$('t').textContent=(v.currentTime||0).toFixed(2);const p=$('ph');if(p&&v.duration)p.style.left=(v.currentTime/v.duration*100)+'%';requestAnimationFrame(tick)})();poll();
+</script></html>

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "kinetype"
+version = "0.2.0"
+description = "Kinetic typography you can hear: text animation with synchronized sound, in Python, rendered by a Rust engine."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Kinetype contributors" }]
+keywords = ["kinetic typography", "motion graphics", "video", "animation", "captions", "manim", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+    "Topic :: Multimedia :: Video",
+    "Typing :: Typed",
+]
+dependencies = ["imageio-ffmpeg>=0.5"]
+
+[project.optional-dependencies]
+dev = ["maturin>=1.7,<2", "numpy", "pillow", "pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/benseddikismail/Kinetype"
+Documentation = "https://github.com/benseddikismail/Kinetype/tree/main/docs"
+Changelog = "https://github.com/benseddikismail/Kinetype/blob/main/CHANGELOG.md"
+Issues = "https://github.com/benseddikismail/Kinetype/issues"
+
+[project.scripts]
+kinetype = "kinetype.cli:main"
+
+[tool.maturin]
+manifest-path = "crates/kinetype-engine/Cargo.toml"
+python-source = "python"
+module-name = "kinetype._engine"
+include = ["python/kinetype/fonts/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# Scenes start with "from kinetype import *", as in manim, so star imports are fine here.
+# E501/E701/E702/E731/E741: dense, table-like code reads better on one line.
+ignore = ["E501", "E701", "E702", "E731", "E741", "F403", "F405", "B023", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"python/kinetype/__init__.py" = ["F401", "I001"]

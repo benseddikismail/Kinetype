@@ -1,0 +1,27 @@
+[package]
+name = "kinetype-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Render engine for Kinetype: satisfying kinetic typography, as code."
+
+[lib]
+name = "_engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tiny-skia = "0.12"
+ttf-parser = "0.25"
+rustybuzz = "0.20"
+fontdb = "0.24"
+unicode-bidi = "0.3"
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tiff"] }
+pyo3 = { version = "0.30", features = ["abi3-py39"] }
+rapier2d = "0.36.1"
+rustfft = "6.4.1"
+unicode-segmentation = "1.14.0"

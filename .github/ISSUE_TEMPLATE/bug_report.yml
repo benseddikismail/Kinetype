@@ -1,0 +1,22 @@
+name: Bug report
+description: Something renders, sounds or behaves wrongly
+labels: [bug]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: Smallest scene that shows it
+      render: python
+    validations: { required: true }
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the full error, or attach a frame, contact sheet or clip.
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: Kinetype version, operating system and Python version
+      placeholder: "0.2.0, macOS 15 (Apple silicon), Python 3.12"
+    validations: { required: true }

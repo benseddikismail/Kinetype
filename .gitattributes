@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ttf binary
+*.gif binary
+*.mp4 binary
+*.png binary
+Cargo.lock linguist-generated
+docs/reference.md linguist-generated
+python/kinetype/skill/** linguist-generated

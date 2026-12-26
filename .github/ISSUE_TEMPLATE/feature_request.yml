@@ -1,0 +1,15 @@
+name: Idea
+description: An animation, sound or feature you are missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to make?
+      description: Describe the video or the feeling. A link or sketch helps.
+    validations: { required: true }
+  - type: textarea
+    id: api
+    attributes:
+      label: How would you like to write it?
+      render: python

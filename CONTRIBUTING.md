@@ -117,6 +117,9 @@ Write commit subjects in the imperative, for example "Add TiltIn entrance".
 
 1. Set the new version in `Cargo.toml`, `pyproject.toml` and `python/kinetype/__init__.py`. A test checks that they agree.
 2. Move the "Unreleased" notes in the changelog under the new version.
-3. Tag the commit `vX.Y.Z` and push the tag. `release.yml` builds the wheels and publishes them to PyPI. This needs a one-time [trusted publisher](https://docs.pypi.org/trusted-publishers/) set up on PyPI for this repository, with the environment name `pypi`.
+3. Push to `main` and wait for CI and the Release workflow to pass. On `main`, Release is a trial: it builds and tests every package but publishes nothing.
+4. Tag the commit `vX.Y.Z` and push the tag. Release now builds and tests again, checks that the tag matches the version, and publishes to PyPI. A published version can never be replaced, only followed by a new one.
+
+Publishing needs a one-time [trusted publisher](https://docs.pypi.org/trusted-publishers/) set up on PyPI for this repository, with the environment name `pypi`.
 
 By contributing, you agree that your work is released under the [MIT licence](LICENSE), and to follow the [code of conduct](CODE_OF_CONDUCT.md).

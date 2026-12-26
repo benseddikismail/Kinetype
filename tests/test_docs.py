@@ -41,6 +41,9 @@ def test_versions_agree():
 def test_links_point_to_files(doc):
     text = re.sub(r"```.*?```", "", doc.read_text(encoding="utf-8"), flags=re.S)
     links = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:href|src)="([^"]+)"', text)
+    if doc.name == "README.md" and doc.parent == ROOT:  # also shown on PyPI, where relative links break
+        assert not [x for x in links if not re.match(r"https://|#", x)]
+        links = [re.sub(r"https://(github\.com/benseddikismail/Kinetype/(blob|tree|raw)|raw\.githubusercontent\.com/benseddikismail/Kinetype)/main/", "", x) for x in links]
     missing = [x for x in links if not re.match(r"https?:|#|mailto:", x) and not (doc.parent / x.split("#")[0]).exists()]
     assert not missing
 

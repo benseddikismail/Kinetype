@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "kinetype"
-version = "0.2.0"
+version = "0.2.1"
 description = "Kinetic typography you can hear: text animation with synchronized sound, in Python, rendered by a Rust engine."
 readme = "README.md"
 requires-python = ">=3.9"

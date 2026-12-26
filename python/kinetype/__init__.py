@@ -19,7 +19,7 @@ from .transitions import *  # noqa: F401,F403
 # Earlier names.
 Beats, detect_beats = Music, analyze
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 # "from kinetype import *" gives you the vocabulary, not the submodules.
 __all__ = [_n for _n, _v in list(globals().items()) if not _n.startswith("_") and not isinstance(_v, _ModuleType)]

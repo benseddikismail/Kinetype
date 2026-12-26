@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and versions 
 
 ## Unreleased
 
+## 0.2.1
+
+- Updated the installation instructions in the README and the agent skill now that Kinetype is on PyPI.
+
 ## 0.2.0
 
 First public version.

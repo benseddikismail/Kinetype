@@ -73,19 +73,19 @@ Each picture is a short scene from [examples/features.py](examples/features.py).
 
 <table>
 <tr>
-<td align="center"><img src="docs/media/physics.gif" width="260" alt="Letters fall, pile up and hop into place"><br><b>Physics</b><br><code>PileIn(t, material="wood")</code></td>
-<td align="center"><img src="docs/media/shatter.gif" width="260" alt="A word breaks into shards of glass"><br><b>Breaking</b><br><code>ShatterOut(t, material="glass")</code></td>
-<td align="center"><img src="docs/media/handwriting.gif" width="260" alt="Words written stroke by stroke with a pencil"><br><b>Handwriting</b><br><code>Write(t, tool="pencil")</code></td>
+<td align="center" width="33%"><img src="docs/media/physics.gif" alt="Letters fall, pile up and hop into place"><br><b>Physics</b><br><code>PileIn(t)</code></td>
+<td align="center" width="33%"><img src="docs/media/shatter.gif" alt="A word breaks into shards of glass"><br><b>Breaking</b><br><code>ShatterOut(t)</code></td>
+<td align="center" width="33%"><img src="docs/media/handwriting.gif" alt="Words written stroke by stroke with a pencil"><br><b>Handwriting</b><br><code>Write(t)</code></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/melody.gif" width="260" alt="Letters pop in one by one, each playing a note"><br><b>Melody</b><br><code>PopIn(t, melody="arch")</code></td>
-<td align="center"><img src="docs/media/neon.gif" width="260" alt="A neon sign flickers on"><br><b>Neon</b><br><code>NeonOn(t)</code></td>
-<td align="center"><img src="docs/media/departures.gif" width="260" alt="A split-flap departure board settles"><br><b>Split-flap</b><br><code>FlapIn(t)</code></td>
+<td align="center" width="33%"><img src="docs/media/melody.gif" alt="Letters pop in one by one, each playing a note"><br><b>Melody</b><br><code>PopIn(t, melody="arch")</code></td>
+<td align="center" width="33%"><img src="docs/media/neon.gif" alt="A neon sign flickers on"><br><b>Neon</b><br><code>NeonOn(t)</code></td>
+<td align="center" width="33%"><img src="docs/media/departures.gif" alt="A split-flap departure board settles"><br><b>Split-flap</b><br><code>FlapIn(t)</code></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/liquid.gif" width="260" alt="One word melts into another"><br><b>Morphing</b><br><code>Morph(a, b)</code></td>
-<td align="center"><img src="docs/media/emoji.gif" width="260" alt="Emoji bounce like rubber"><br><b>Emoji</b><br><code>Text("😂🔥🚀")</code></td>
-<td align="center"><img src="docs/media/yourown.gif" width="260" alt="Letters spiral into place"><br><b>Your own motion</b><br><code>Custom(t, your_function)</code></td>
+<td align="center" width="33%"><img src="docs/media/liquid.gif" alt="One word melts into another"><br><b>Morphing</b><br><code>Morph(a, b)</code></td>
+<td align="center" width="33%"><img src="docs/media/emoji.gif" alt="Emoji bounce like rubber"><br><b>Emoji</b><br><code>Text("😂🔥🚀")</code></td>
+<td align="center" width="33%"><img src="docs/media/yourown.gif" alt="Letters spiral into place"><br><b>Your own motion</b><br><code>Custom(t, fn)</code></td>
 </tr>
 </table>
 
@@ -219,7 +219,7 @@ Kinetype does one thing: text that moves and sounds right.
 
 ## Status
 
-Kinetype is young, and its API may change before 1.0. It was developed on macOS with Apple silicon. Known limits are listed at the end of the [design decisions](docs/design.md#known-limits).
+Kinetype is young, and its API may change before 1.0. It is developed on macOS, and the tests also run on Linux and Windows. Known limits are listed at the end of the [design decisions](docs/design.md#known-limits).
 
 ## Contributing
 

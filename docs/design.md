@@ -139,5 +139,5 @@ As in manim, `run_time` includes the stagger. Adding a letter does not make the 
 - Tempo, bars and key were verified on generated songs and click tracks, where the right answer is known, not on a large set of commercial recordings.
 - The preview shows a draft at 480p and 30 fps, rebuilt in full after each save. It is fast for clips under a minute; longer ones take proportionally longer.
 - Italics need a font with an italic style; the bundled fonts are upright.
-- Kinetype has been built and tested on macOS (Apple silicon) only so far. Nothing in it is specific to macOS, but Windows and Linux are untested.
+- Kinetype is developed on macOS (Apple silicon). The tests also run on Linux and Windows, but it has had little everyday use there.
 - The sounds were tuned with measurements and spectrograms, not in a studio. Feedback from good ears is welcome.

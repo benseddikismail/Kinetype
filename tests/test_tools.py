@@ -99,8 +99,11 @@ def test_check_finds_planted_mistakes_and_nothing_else():
     assert scene(good).check() == []
 
 
-def test_preview_server(tmp_path):
+def test_preview_server(tmp_path, monkeypatch):
     from kinetype.preview import serve
+
+    # A name lookup can hang for many seconds on macOS, so starting must not need one.
+    monkeypatch.setattr("socket.getfqdn", lambda *a: pytest.fail("the preview looked up a host name"))
 
     f = tmp_path / "v.py"
     src = "from kinetype import *\nclass V(Scene):\n    def construct(self):\n        self.play(PopIn(Text('hi')))\n"
@@ -109,17 +112,17 @@ def test_preview_server(tmp_path):
     ev = threading.Event()
     th = threading.Thread(target=serve, args=(str(f), "", 0, False, lambda s, u: (got.update(s=s, u=u), ev.set())), daemon=True)
     th.start()
-    ev.wait(5)
+    assert ev.wait(30), "the preview did not start"
     port = got["s"].server_address[1]
 
     def get(path, **h):
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
         c.request("GET", path, headers=h)
         r = c.getresponse()
         return r.status, r.read()
 
     def until(ok):
-        for _ in range(100):
+        for _ in range(600):  # shared CI machines can be slow
             st = json.loads(get("/state")[1])
             if not st["busy"] and ok(st):
                 return st

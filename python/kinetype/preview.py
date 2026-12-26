@@ -9,6 +9,7 @@ import http.server
 import json
 import os
 import re
+import socketserver
 import subprocess
 import sys
 import tempfile
@@ -154,6 +155,11 @@ def _handler(pv: _Preview, port: int) -> type:
 
 class _Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
+
+    def server_bind(self) -> None:
+        # HTTPServer looks up this computer's name here, which can hang for many seconds on macOS.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, *a: Any) -> None:  # browsers drop video requests all the time
         pass

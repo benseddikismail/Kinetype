@@ -215,14 +215,6 @@ Python runs once to describe the scene and is never called while rendering. Each
 
 On an M1 Max laptop, 1080p60 video renders at about 115 to 280 frames per second, encoding included. Complex scenes are at the lower end. [Design decisions](https://github.com/benseddikismail/Kinetype/blob/main/docs/design.md) explains the choices and their costs.
 
-## When to use something else
-
-- **[Manim](https://www.manim.community)** for mathematics, graphs and diagrams.
-- **[Remotion](https://www.remotion.dev)** or **[HyperFrames](https://github.com/heygen-com/hyperframes)** if you want to build videos from web technology.
-- **[librosa](https://librosa.org)** for audio analysis in general.
-
-Kinetype does one thing: text that moves and sounds right.
-
 ## Status
 
 Kinetype is young, and its API may change before 1.0. It is developed on macOS, and the tests also run on Linux and Windows. Known limits are listed at the end of the [design decisions](https://github.com/benseddikismail/Kinetype/blob/main/docs/design.md#known-limits).
